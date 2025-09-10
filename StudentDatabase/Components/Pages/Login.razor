@@ -1,0 +1,173 @@
+﻿@page "/"
+@using StudentDatabase.Themes
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+@layout LoginLayout
+@inject TeacherService TeacherService
+@using StudentDatabase.DTOs
+<div class="login-container">
+    <div class="login-card">
+        <!-- Hero Section (unchanged) -->
+        <div class="login-hero">
+            <div class="hero-content">
+                <div class="decorative-circle circle-1"></div>
+                <div class="decorative-circle circle-2"></div>
+
+                <MudText Typo="Typo.h4" Class="welcome-text">
+                    Educator Portal
+                </MudText>
+                <MudText Typo="Typo.subtitle2" Class="welcome-subtext">
+                    Your gateway to student management excellence
+                </MudText>
+
+                <div class="management-features">
+                    <div class="feature-item">
+                        <MudIcon Icon="@Icons.Material.Filled.PersonAdd" Class="feature-icon" />
+                        <MudText Typo="Typo.body1" Class="feature-text">Register New Students</MudText>
+                    </div>
+                    <div class="feature-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Edit" Class="feature-icon" />
+                        <MudText Typo="Typo.body1" Class="feature-text">Edit Student Records</MudText>
+                    </div>
+                    <div class="feature-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Assessment" Class="feature-icon" />
+                        <MudText Typo="Typo.body1" Class="feature-text">View Students Data</MudText>
+                    </div>
+                    <div class="feature-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Class" Class="feature-icon" />
+                        <MudText Typo="Typo.body1" Class="feature-text">Manage Students</MudText>
+                    </div>
+                </div>
+
+                <div class="hero-footer">
+                    <MudText Typo="Typo.h6" Class="security-badge">
+                        <MudIcon Icon="@Icons.Material.Filled.VerifiedUser" Size="Size.Medium" />
+                        Secure Login
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="trust-text">
+                        Trusted by educators worldwide
+                    </MudText>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form Section -->
+        <div class="login-form-container">
+            <div class="form-header">
+                <div class="form-logo">
+                    <MudIcon Icon="@Icons.Material.Filled.School" Size="Size.Large" Color="Color.Inherit" />
+                </div>
+                <MudText Typo="Typo.h4" Class="form-title">Welcome Back</MudText>
+                <MudText Typo="Typo.body2" Class="form-subtitle">Sign in to access your dashboard</MudText>
+            </div>
+
+            <MudForm @ref="form" Class="login-form">
+                <div class="common-input-field">
+                    <MudTextField @bind-Value="loginModel.Email"
+                                  Label="Email Address"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email"
+                                  For="@(() => loginModel.Email)" />
+                </div>
+
+                <div class="common-input-field">
+                    <MudTextField @bind-Value="loginModel.Password"
+                                  Label="Password"
+                                  Variant="Variant.Outlined"
+                                  InputType="InputType.Password"
+                                  Required="true"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Lock"
+                                  For="@(() => loginModel.Password)" />
+                </div>
+
+                <MudButton Variant="Variant.Filled"
+                           FullWidth="true"
+                           Class="common-primary-button"
+                           OnClick="HandleLogin"
+                           Disabled="@isLoading"
+                           Style="margin-top:10px;"
+                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                    @if (isLoading)
+                    {
+                        <span>Authenticating...</span>
+                    }
+                    else
+                    {
+                        <span>Sign In</span>
+                    }
+                </MudButton>
+
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <MudAlert Severity="Severity.Error" Class="error-message">
+                        @errorMessage
+                    </MudAlert>
+                }
+            </MudForm>
+
+            <div class="form-footer">
+                <MudText Typo="Typo.body2" Class="login-footer-text">
+                    New to the portal?
+                    <span class="form-link" @onclick="NavigateToRegister">Request access</span>
+                </MudText>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <MudOverlay Class="login-overlay">
+        <MudProgressCircular Size="Size.Large" Indeterminate="true" />
+    </MudOverlay>
+}
+
+@code {
+    private TeacherLoginDTO loginModel = new();
+    private bool isLoading = false;
+    private string errorMessage = string.Empty;
+    private MudForm? form;
+
+    private void NavigateToRegister()
+    {
+        Navigation.NavigateTo("/add-teacher");
+    }
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+        await form!.Validate();
+
+        if (form.IsValid)
+        {
+            try
+            {
+                var response = await TeacherService.LoginTeacherAsync(loginModel);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    Navigation.NavigateTo("/Read");
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                {
+                    errorMessage = "Invalid credentials. Please try again.";
+                }
+                else
+                {
+                    errorMessage = "An error occurred during login. Please try again.";
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = "An error occurred during login. Please try again.";
+                Console.Error.WriteLine($"Login error: {ex.Message}");
+            }
+        }
+
+        isLoading = false;
+    }
+}

@@ -1,0 +1,177 @@
+﻿@page "/Home"
+@using StudentDatabase.Themes
+@using StudentDatabase.DTOs;
+@using System.Net.Http.Json
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject StudentService StudentService
+@rendermode InteractiveServer
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudPaper Class="add-student-container pa-0" Elevation="0">
+        <div class="add-student-overlay">
+            <MudIcon Icon="@Icons.Material.Filled.School" Class="add-student-decoration-icon" Style="top: 20px; left: 20px;" />
+            <MudIcon Icon="@Icons.Material.Filled.LibraryBooks" Class="add-student-decoration-icon" Style="bottom: 20px; right: 20px;" />
+
+            <div class="add-student-header">
+                <MudText Typo="Typo.h3" Class="add-student-title">
+                    Student Management System
+                </MudText>
+                <MudText Typo="Typo.h6" Class="add-student-subtitle">
+                    Register New Student
+                </MudText>
+            </div>
+
+            <MudForm @ref="form" @bind-IsValid="success" @bind-Errors="errors">
+                <div class="add-student-section">
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Full Name</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Name"
+                                  Required="true" RequiredError="Full name is required"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter student's full name" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Father Name</MudText>
+                    <MudTextField T="string" @bind-Value="_student.FatherName"
+                                  Required="true" RequiredError="Father name is required"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter father's name" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Gender</MudText>
+                    <MudRadioGroup T="string" @bind-Value="_student.Gender" Required="true" RequiredError="Please select a gender"
+                                   Class="mb-4 add-student-radio-group">
+                        <MudRadio T="string" Value=@("Male") Color="Color.Info">Male</MudRadio>
+                        <MudRadio T="string" Value=@("Female") Color="Color.Info">Female</MudRadio>
+                    </MudRadioGroup>
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Email Address</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Email"
+                                  Required="true" RequiredError="Email is required"
+                                  Validation="@(ValidateEmail)"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter email address" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Address</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Address"
+                                  Required="true" RequiredError="Address is required"
+                                  Lines="3" Multiline="true"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="add-student-input-field mb-4"
+                                  Placeholder="Enter complete address" />
+                </div>
+
+                <div class="add-student-actions">
+                    <MudCheckBox T="bool" Required="true" RequiredError="Please confirm the details to proceed"
+                                 Label="I confirm that all details are correct"
+                                 Class="add-student-confirm-checkbox"
+                                 Color="Color.Info" />
+                    <MudButton Variant="Variant.Filled"
+                               Disabled="@(!success)"
+                               OnClick="SaveStudent"
+                               EndIcon="@Icons.Material.Filled.PersonAdd"
+                               Class="common-primary-button">
+                        Register Student
+                    </MudButton>
+                </div>
+            </MudForm>
+
+            <div class="add-student-button-group">
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="@(() => form.Validate())"
+                           StartIcon="@Icons.Material.Filled.CheckCircle">
+                    Validate Form
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="ResetForm"
+                           StartIcon="@Icons.Material.Filled.Refresh">
+                    Reset Form
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="@(() => form.ResetValidation())"
+                           StartIcon="@Icons.Material.Filled.Clear">
+                    Clear Errors
+                </MudButton>
+            </div>
+        </div>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private StudentCreateDto _student = new();
+    private bool success;
+    private string[] errors = { };
+    private MudForm form = null!;
+
+    private async Task SaveStudent()
+    {
+        try
+        {
+            var response = await StudentService.CreateStudentAsync(_student);
+            if (response.IsSuccessStatusCode)
+            {
+                Snackbar.Add("Student registered successfully! 🎉", Severity.Success);
+                await ResetForm();
+                Navigation.NavigateTo("/Read");
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                if (errorContent.Contains("email"))
+                {
+                    Snackbar.Add("This email is already registered! Please use a different email.", Severity.Error);
+                }
+                else
+                {
+                    Snackbar.Add("Invalid data provided. Please check all fields.", Severity.Error);
+                }
+            }
+            else
+            {
+                Snackbar.Add("Error saving student. Please try again.", Severity.Error);
+            }
+        }
+        catch (HttpRequestException)
+        {
+            Snackbar.Add("Connection error. Please check your network and try again.", Severity.Error);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Unexpected error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task ResetForm()
+    {
+        _student = new();
+        await form.ResetAsync();
+        form.ResetValidation();
+    }
+
+    private async Task<string?> ValidateEmail(string email)
+    {
+        try
+        {
+            var students = await StudentService.GetStudentsAsync();
+
+            if (students != null)
+            {
+                // Check if any student already uses this email
+                bool emailExists = students.Any(s =>
+                    s.Email != null &&
+                    s.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
+
+                return emailExists
+                    ? "This email is already registered. Please use a different email address."
+                    : null;
+            }
+        }
+        catch
+        {
+            // If API call fails, return no error message
+        }
+
+        return null;
+    }
+}

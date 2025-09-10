@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Node.js frontend
+node_modules/
+dist/
+
+# PHP backend (if Laravel or PHP)
+vendor/
+.env
+
+# Logs
+*.log

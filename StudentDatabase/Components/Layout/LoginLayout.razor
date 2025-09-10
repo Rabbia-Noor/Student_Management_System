@@ -1,0 +1,14 @@
+﻿@using MudBlazor
+ @using StudentDatabase.Themes
+@inherits LayoutComponentBase
+
+ <MudThemeProvider Theme="@CustomTheme.MyTheme" /> 
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudPopoverProvider />
+
+<MudLayout>
+    <MudMainContent>
+        @Body
+    </MudMainContent>
+</MudLayout>

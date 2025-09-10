@@ -1,0 +1,311 @@
+﻿@page "/Delete"
+@using StudentDatabase.DTOs;
+@using MudBlazor
+@using System.Net.Http.Json
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IDialogService DialogService
+@inject StudentService StudentService
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-6">
+    <MudPaper Class="delete-form-container" Elevation="8">
+        <div class="delete-form-header">
+            <MudIcon Icon="@Icons.Material.Filled.DeleteForever" Size="Size.Large" Class="delete-form-header-icon" />
+            <MudText Typo="Typo.h4" Class="delete-form-header-text">Delete Student</MudText>
+        </div>
+
+        <MudPaper Class="delete-form-search" Elevation="2">
+            <MudForm @ref="form">
+                <MudGrid Spacing="3">
+                    <!-- ID Search Field -->
+                    <MudItem xs="12" sm="6">
+                        <div class="search-field-container">
+                            <MudTextField @bind-Value="studentIdInput"
+                                          Label="Enter Student ID"
+                                          InputType="InputType.Number"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="search-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Badge"
+                                          AdornmentColor="Color.Primary"
+                                          OnKeyDown="@(async (e) => await HandleKeyPress(e, "id"))" />
+                        </div>
+                    </MudItem>
+
+                    <!-- Email Search Field -->
+                    <MudItem xs="12" sm="6">
+                        <div class="search-field-container">
+                            <MudTextField @bind-Value="studentEmailInput"
+                                          Label="Enter Email Address"
+                                          InputType="InputType.Email"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Secondary"
+                                          Class="search-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Email"
+                                          AdornmentColor="Color.Secondary"
+                                          OnKeyDown="@(async (e) => await HandleKeyPress(e, "email"))" />
+                        </div>
+                    </MudItem>
+
+                    <!-- Search Button -->
+                    <MudItem xs="12" Class="search-buttons-container">
+                        <div class="search-buttons-wrapper">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Primary"
+                                       OnClick="SearchStudent"
+                                       Class="common-primary-button"
+                                       StartIcon="@Icons.Material.Filled.Search"
+                                       Disabled="@(string.IsNullOrWhiteSpace(studentIdInput) && string.IsNullOrWhiteSpace(studentEmailInput))">
+                                Load Student
+                            </MudButton>
+                        </div>
+                    </MudItem>
+                </MudGrid>
+            </MudForm>
+        </MudPaper>
+
+
+        @if (Student != null)
+        {
+            <MudPaper Class="delete-form-warning" Elevation="3">
+                <div class="delete-form-warning-header">
+                    <MudIcon Icon="@Icons.Material.Filled.Warning" Class="delete-form-warning-icon" />
+                    <MudText Typo="Typo.h6" Class="delete-form-warning-text">Are you sure you want to delete this student?</MudText>
+                </div>
+                <MudText Typo="Typo.body2" Class="delete-form-warning-subtitle">This action cannot be undone.</MudText>
+            </MudPaper>
+
+            <MudPaper Class="delete-form-details" Elevation="2">
+                <div class="delete-form-details-header">
+                    <MudIcon Icon="@Icons.Material.Filled.Person" Class="delete-form-details-icon" />
+                    <MudText Typo="Typo.h6" Class="delete-form-details-title">Student Information</MudText>
+                </div>
+
+                <div class="delete-form-details-grid">
+                    <div class="delete-form-detail-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Person" Class="delete-form-detail-icon" />
+                        <div class="delete-form-detail-content">
+                            <MudText Typo="Typo.caption" Class="delete-form-detail-label">Full Name</MudText>
+                            <MudText Typo="Typo.body1" Class="delete-form-detail-value">@Student.Name</MudText>
+                        </div>
+                    </div>
+
+                    <div class="delete-form-detail-item">
+                        <MudIcon Icon="@Icons.Material.Filled.FamilyRestroom" Class="delete-form-detail-icon" />
+                        <div class="delete-form-detail-content">
+                            <MudText Typo="Typo.caption" Class="delete-form-detail-label">Father's Name</MudText>
+                            <MudText Typo="Typo.body1" Class="delete-form-detail-value">@Student.FatherName</MudText>
+                        </div>
+                    </div>
+
+                    <div class="delete-form-detail-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Wc" Class="delete-form-detail-icon" />
+                        <div class="delete-form-detail-content">
+                            <MudText Typo="Typo.caption" Class="delete-form-detail-label">Gender</MudText>
+                            <MudText Typo="Typo.body1" Class="delete-form-detail-value">@Student.Gender</MudText>
+                        </div>
+                    </div>
+
+                    <div class="delete-form-detail-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Email" Class="delete-form-detail-icon" />
+                        <div class="delete-form-detail-content">
+                            <MudText Typo="Typo.caption" Class="delete-form-detail-label">Email Address</MudText>
+                            <MudText Typo="Typo.body1" Class="delete-form-detail-value">@Student.Email</MudText>
+                        </div>
+                    </div>
+
+                    <div class="delete-form-detail-item delete-form-detail-item-full">
+                        <MudIcon Icon="@Icons.Material.Filled.Home" Class="delete-form-detail-icon" />
+                        <div class="delete-form-detail-content">
+                            <MudText Typo="Typo.caption" Class="delete-form-detail-label">Address</MudText>
+                            <MudText Typo="Typo.body1" Class="delete-form-detail-value">@Student.Address</MudText>
+                        </div>
+                    </div>
+                </div>
+
+                <MudStack Direction="Row" Spacing="3" Class="delete-form-action-buttons">
+                    <MudButton Color="Color.Error"
+                               Variant="Variant.Filled"
+                               OnClick="ConfirmDelete"
+                               Class="common-primary-button"
+                               StartIcon="@Icons.Material.Filled.DeleteForever">
+                        Delete Student
+                    </MudButton>
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Secondary"
+                               OnClick="Cancel"
+                               Class="common-secondary-button"
+                               StartIcon="@Icons.Material.Filled.Cancel">
+                        Cancel
+                    </MudButton>
+                </MudStack>
+            </MudPaper>
+        }
+        else if (errorMessage != null)
+        {
+            <MudAlert Severity="Severity.Error" Class="delete-form-error-alert" Variant="Variant.Filled">
+                <MudText>@errorMessage</MudText>
+            </MudAlert>
+        }
+    </MudPaper>
+</MudContainer>
+
+<MudOverlay Visible="@showOverlay" DarkBackground="true" ZIndex="1300">
+    <MudPaper Class="delete-form-confirmation-dialog" Elevation="10">
+        <div class="delete-form-dialog-header">
+            <MudIcon Icon="@Icons.Material.Filled.Warning" Class="delete-form-dialog-icon" />
+            <MudText Typo="Typo.h6" Class="delete-form-dialog-title">Confirm Deletion</MudText>
+        </div>
+
+        <div class="delete-form-dialog-content">
+            <MudText Typo="Typo.body1" Class="delete-form-dialog-message">
+                Are you sure you want to permanently delete <strong>@Student?.Name</strong>?
+            </MudText>
+            <MudText Typo="Typo.body2" Class="delete-form-dialog-warning">
+                This action cannot be undone and all student data will be lost.
+            </MudText>
+        </div>
+
+        <MudStack Direction="Row" Spacing="2" Class="delete-form-dialog-actions">
+            <MudButton Color="Color.Error"
+                       Variant="Variant.Filled"
+                       OnClick="@(() => ConfirmOverlayResponse(true))"
+                       Class="common-primary-button"
+                       StartIcon="@Icons.Material.Filled.DeleteForever">
+                Yes, Delete
+            </MudButton>
+            <MudButton Color="Color.Primary"
+                       Variant="Variant.Outlined"
+                       OnClick="@(() => ConfirmOverlayResponse(false))"
+                       Class="common-secondary-button"
+                       StartIcon="@Icons.Material.Filled.Close">
+                No, Cancel
+            </MudButton>
+        </MudStack>
+    </MudPaper>
+</MudOverlay>
+
+@code {
+    private bool showOverlay = false;
+    private TaskCompletionSource<bool>? deleteConfirmationTcs;
+    private string studentIdInput = "";
+    private StudentDto? Student;
+    private MudForm? form;
+    private string? errorMessage;
+    private MudTheme MyTheme = StudentDatabase.Themes.CustomTheme.MyTheme;
+
+   
+
+    private async Task ConfirmDelete()
+    {
+        if (Student == null)
+        {
+            errorMessage = "No student loaded to delete.";
+            return;
+        }
+
+        deleteConfirmationTcs = new TaskCompletionSource<bool>();
+        showOverlay = true;
+        StateHasChanged();
+
+        bool confirmed = await deleteConfirmationTcs.Task;
+
+        if (confirmed)
+        {
+            await DeleteStudent();
+        }
+    }
+
+    private void ConfirmOverlayResponse(bool confirmed)
+    {
+        showOverlay = false;
+        deleteConfirmationTcs?.SetResult(confirmed);
+    }
+
+    private async Task DeleteStudent()
+    {
+        if (Student != null)
+        {
+            try
+            {
+                var response = await StudentService.DeleteStudentAsync(Student.Id);
+                if (response.IsSuccessStatusCode)
+                {
+                    Navigation.NavigateTo("/Read");
+                }
+                else
+                {
+                    errorMessage = "Failed to delete student.";
+                    showOverlay = false;
+                }
+            }
+            catch (HttpRequestException)
+            {
+                errorMessage = "Failed to delete student.";
+                showOverlay = false;
+            }
+            catch (Exception)
+            {
+                errorMessage = "An error occurred while deleting the student.";
+                showOverlay = false;
+            }
+        }
+    }
+    private string studentEmailInput = "";
+
+    private async Task SearchStudent()
+    {
+        errorMessage = null;
+        Student = null;
+
+        if (string.IsNullOrWhiteSpace(studentIdInput) && string.IsNullOrWhiteSpace(studentEmailInput))
+        {
+            errorMessage = "Please enter a Student ID or Email.";
+            return;
+        }
+
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(studentIdInput) && int.TryParse(studentIdInput, out int id))
+            {
+                Student = await StudentService.GetStudentByIdAsync(id);
+            }
+            else if (!string.IsNullOrWhiteSpace(studentEmailInput))
+            {
+                Student = await StudentService.GetStudentByEmailAsync(studentEmailInput);
+            }
+
+            if (Student == null)
+            {
+                errorMessage = "Student not found.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            Student = null;
+            errorMessage = "Student not found.";
+        }
+        catch (Exception)
+        {
+            Student = null;
+            errorMessage = "An error occurred while loading the student.";
+        }
+    }
+
+
+    private async Task HandleKeyPress(KeyboardEventArgs e, string mode)
+    {
+        if (e.Key == "Enter")
+        {
+            await SearchStudent();
+        }
+    }
+
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/Read");
+    }
+}

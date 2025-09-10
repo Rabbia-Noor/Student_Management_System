@@ -1,0 +1,480 @@
+﻿@page "/Read"
+@using MudBlazor
+@using System.Net.Http.Json
+@inject NavigationManager Navigation
+@inject HttpClient Http
+@using StudentDatabase.DTOs
+@inject StudentService StudentService
+@inject ISnackbar Snackbar
+@rendermode InteractiveServer
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="student-records-container">
+    <MudPaper Class="student-records-paper" Elevation="4">
+        <!-- Header Section -->
+        <div class="student-records-header-section">
+            <div class="student-records-header-content">
+                <MudText Typo="Typo.h5" Class="student-records-page-title">
+                    @(showRegistrationForm ? "Register New Student" : "Student Records")
+                </MudText>
+                <MudText Typo="Typo.body2" Class="student-records-page-subtitle">
+                    @(showRegistrationForm ? "Fill out the form to add a new student" : "View all registered students")
+                </MudText>
+            </div>
+            <MudButton Variant="Variant.Filled"
+                       Class="common-primary-button"
+                       Size="Size.Small"
+                       StartIcon="@(showRegistrationForm ? Icons.Material.Filled.ArrowBack : Icons.Material.Filled.PersonAdd)"
+                       OnClick="ToggleRegistrationForm">
+                @(showRegistrationForm ? "Back to Records" : "Register Student")
+            </MudButton>
+        </div>
+
+        <!-- Content Section -->
+        @if (showRegistrationForm)
+        {
+            <!-- Registration Form -->
+           <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudPaper Class="add-student-container pa-0" Elevation="0">
+        <div class="add-student-overlay">
+            <MudIcon Icon="@Icons.Material.Filled.School" Class="add-student-decoration-icon" Style="top: 20px; left: 20px;" />
+            <MudIcon Icon="@Icons.Material.Filled.LibraryBooks" Class="add-student-decoration-icon" Style="bottom: 20px; right: 20px;" />
+
+            <div class="add-student-header">
+                <MudText Typo="Typo.h3" Class="add-student-title">
+                    Student Management System
+                </MudText>
+                <MudText Typo="Typo.h6" Class="add-student-subtitle">
+                    Register New Student
+                </MudText>
+            </div>
+
+            <MudForm @ref="form" @bind-IsValid="success" @bind-Errors="errors">
+                <div class="add-student-section">
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Full Name</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Name"
+                                  Required="true" RequiredError="Full name is required"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter student's full name" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Father Name</MudText>
+                    <MudTextField T="string" @bind-Value="_student.FatherName"
+                                  Required="true" RequiredError="Father name is required"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter father's name" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Gender</MudText>
+                    <MudRadioGroup T="string" @bind-Value="_student.Gender" Required="true" RequiredError="Please select a gender"
+                                   Class="mb-4 add-student-radio-group">
+                        <MudRadio T="string" Value=@("Male") Color="Color.Info">Male</MudRadio>
+                        <MudRadio T="string" Value=@("Female") Color="Color.Info">Female</MudRadio>
+                    </MudRadioGroup>
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Email Address</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Email"
+                                  Required="true" RequiredError="Email is required"
+                                  Validation="@(ValidateEmail)"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="common-input-field"
+                                  Placeholder="Enter email address" />
+
+                    <MudText Typo="Typo.subtitle1" Class="add-student-field-label">Address</MudText>
+                    <MudTextField T="string" @bind-Value="_student.Address"
+                                  Required="true" RequiredError="Address is required"
+                                  Lines="3" Multiline="true"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense"
+                                  Class="add-student-input-field mb-4"
+                                  Placeholder="Enter complete address" />
+                </div>
+
+                <div class="add-student-actions">
+                    <MudCheckBox T="bool" Required="true" RequiredError="Please confirm the details to proceed"
+                                 Label="I confirm that all details are correct"
+                                 Class="add-student-confirm-checkbox"
+                                 Color="Color.Info" />
+                    <MudButton Variant="Variant.Filled"
+                               Disabled="@(!success)"
+                               OnClick="SaveStudent"
+                               EndIcon="@Icons.Material.Filled.PersonAdd"
+                               Class="common-primary-button">
+                        Register Student
+                    </MudButton>
+                </div>
+            </MudForm>
+
+            <div class="add-student-button-group">
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="@(() => form.Validate())"
+                           StartIcon="@Icons.Material.Filled.CheckCircle">
+                    Validate Form
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="ResetForm"
+                           StartIcon="@Icons.Material.Filled.Refresh">
+                    Reset Form
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Class="add-student-secondary-button"
+                           OnClick="@(() => form.ResetValidation())"
+                           StartIcon="@Icons.Material.Filled.Clear">
+                    Clear Errors
+                </MudButton>
+            </div>
+        </div>
+    </MudPaper>
+</MudContainer>
+        }
+        else
+        {
+            <!-- Loading Section -->
+            @if (isLoading)
+            {
+                <div class="d-flex justify-center align-center" style="height: 200px;">
+                    <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+                </div>
+            }
+            else if (errorMessage != null)
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">
+                    @errorMessage
+                </MudAlert>
+            }
+            else
+            {
+                <!-- Table Section -->
+                <div class="table-wrapper">
+                    <MudTable Items="@Students"
+                              Hover="true"
+                              FixedHeader="true"
+                              Height="500px"
+                              Striped="true"
+                              Class="student-table"
+                              Filter="new Func<StudentDto, bool>(FilterFunc)"
+                              @bind-SelectedItem="selectedItem">
+                        <ToolBarContent>
+                            <MudTextField @bind-Value="searchString"
+                                          Placeholder="Search students..."
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Search"
+                                          IconSize="Size.Medium"
+                                          Class="student-search-field"
+                                          Variant="Variant.Text"
+                                          Immediate="true"
+                                          AdornmentColor="Color.Primary" />
+                        </ToolBarContent>
+                        <HeaderContent>
+                            <MudTh Class="table-header">ID</MudTh>
+                            <MudTh Class="table-header">Name</MudTh>
+                            <MudTh Class="table-header">Father's Name</MudTh>
+                            <MudTh Class="table-header">Gender</MudTh>
+                            <MudTh Class="table-header">Email</MudTh>
+                            <MudTh Class="table-header">Address</MudTh>
+                            <MudTh Class="table-header table-header-actions">Actions</MudTh>
+                        </HeaderContent>
+                        <RowTemplate>
+                            <MudTd DataLabel="ID" Class="table-cell-id">
+                                <span>@HighlightText(context.Id.ToString(), searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Name" Class="table-cell-name">
+                                <span>@HighlightText(context.Name, searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Father's Name" Class="table-cell-father">
+                                <span>@HighlightText(context.FatherName, searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Gender" Class="table-cell-gender">
+                                <span>@HighlightText(context.Gender, searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Email" Class="table-cell-email">
+                                <span>@HighlightText(context.Email, searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Address" Class="table-cell-address">
+                                <span>@HighlightText(context.Address, searchString)</span>
+                            </MudTd>
+                            <MudTd DataLabel="Actions" Class="table-cell-actions">
+                                <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                                               Color="Color.Primary"
+                                               Size="Size.Small"
+                                               OnClick="@(() => EditStudent(context.Id))"
+                                               Class="action-button edit-button"
+                                               Title="Edit Student" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                               Color="Color.Error"
+                                               Size="Size.Small"
+                                               OnClick="@(() => ConfirmDelete(context.Id))"
+                                               Class="action-button delete-button"
+                                               Title="Delete Student" />
+                            </MudTd>
+                        </RowTemplate>
+                    </MudTable>
+                </div>
+                <!-- Footer Section -->
+                <div class="student-records-footer-section">
+                    <MudText Typo="Typo.caption" Class="total-records" Color="Color.Primary">
+                        Total Records: @Students.Count
+                    </MudText>
+                </div>
+            }
+        }
+    </MudPaper>
+</MudContainer>
+
+<!-- Delete Confirmation Overlay -->
+<MudOverlay Visible="@showOverlay" DarkBackground="true" ZIndex="1300">
+    <MudPaper Class="delete-form-confirmation-dialog" Elevation="10">
+        <div class="delete-form-dialog-header">
+            <MudIcon Icon="@Icons.Material.Filled.Warning" Class="delete-form-dialog-icon" />
+            <MudText Typo="Typo.h6" Class="delete-form-dialog-title">Confirm Deletion</MudText>
+        </div>
+
+        <div class="delete-form-dialog-content">
+            <MudText Typo="Typo.body1" Class="delete-form-dialog-message">
+                Are you sure you want to permanently delete <strong>@Student?.Name</strong>?
+            </MudText>
+            <MudText Typo="Typo.body2" Class="delete-form-dialog-warning">
+                This action cannot be undone and all student data will be lost.
+            </MudText>
+        </div>
+
+        <MudStack Direction="Row" Spacing="2" Class="delete-form-dialog-actions">
+            <MudButton Color="Color.Error"
+                       Variant="Variant.Filled"
+                       OnClick="@(() => ConfirmOverlayResponse(true))"
+                       Class="common-primary-button"
+                       StartIcon="@Icons.Material.Filled.DeleteForever">
+                Yes, Delete
+            </MudButton>
+            <MudButton Color="Color.Primary"
+                       Variant="Variant.Outlined"
+                       OnClick="@(() => ConfirmOverlayResponse(false))"
+                       Class="common-secondary-button"
+                       StartIcon="@Icons.Material.Filled.Close">
+                No, Cancel
+            </MudButton>
+        </MudStack>
+    </MudPaper>
+</MudOverlay>
+
+@code {
+    private List<StudentDto> Students = new();
+    private bool isLoading = true;
+    private string? errorMessage = null;
+    private string searchString = "";
+    private StudentDto? selectedItem = null;
+    private bool showOverlay = false;
+    private TaskCompletionSource<bool>? deleteConfirmationTcs;
+    private int studentToDeleteId = 0;
+    private StudentDto? selectedStudent;
+    private bool showRegistrationForm = false;
+    private StudentCreateDto _student = new();
+    private bool success;
+    private string[] errors = Array.Empty<string>();
+    private MudForm? form;
+    private StudentDto? Student;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStudentsAsync();
+    }
+
+    private async Task LoadStudentsAsync()
+    {
+        try
+        {
+            isLoading = true;
+            errorMessage = null;
+
+            var students = await StudentService.GetStudentsAsync();
+            Students = students ?? new List<StudentDto>();
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Failed to load student records. Please check your connection and try again.";
+            Students = new List<StudentDto>();
+        }
+        catch (Exception)
+        {
+            errorMessage = "An unexpected error occurred while loading student records.";
+            Students = new List<StudentDto>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ToggleRegistrationForm()
+    {
+        showRegistrationForm = !showRegistrationForm;
+        if (!showRegistrationForm)
+        {
+            ResetForm();
+        }
+        StateHasChanged();
+    }
+
+    private async Task SaveStudent()
+    {
+        try
+        {
+            var response = await StudentService.CreateStudentAsync(_student);
+            if (response.IsSuccessStatusCode)
+            {
+                Snackbar.Add("Student registered successfully! 🎉", Severity.Success);
+                await ResetForm();
+                await LoadStudentsAsync();
+                showRegistrationForm = false;
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                if (errorContent.Contains("email", StringComparison.OrdinalIgnoreCase))
+                {
+                    Snackbar.Add("This email is already registered! Please use a different email.", Severity.Error);
+                }
+                else
+                {
+                    Snackbar.Add("Invalid data provided. Please check all fields.", Severity.Error);
+                }
+            }
+            else
+            {
+                Snackbar.Add("Error saving student. Please try again.", Severity.Error);
+            }
+        }
+        catch (HttpRequestException)
+        {
+            Snackbar.Add("Connection error. Please check your network and try again.", Severity.Error);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Unexpected error: {ex.Message}", Severity.Error);
+        }
+        StateHasChanged();
+    }
+
+    private async Task ResetForm()
+    {
+        _student = new();
+        if (form != null)
+        {
+            await form.ResetAsync();
+            form.ResetValidation();
+        }
+    }
+
+    private async Task<string?> ValidateEmail(string email)
+    {
+        try
+        {
+            var students = await StudentService.GetStudentsAsync();
+
+            if (students != null)
+            {
+                // Check if any student already uses this email
+                bool emailExists = students.Any(s =>
+                    s.Email != null &&
+                    s.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
+
+                return emailExists
+                    ? "This email is already registered. Please use a different email address."
+                    : null;
+            }
+        }
+        catch
+        {
+            // If API call fails, return no error message
+        }
+
+        return null;
+    }
+
+    private bool FilterFunc(StudentDto student)
+    {
+        if (string.IsNullOrWhiteSpace(searchString))
+            return true;
+        if (student.Name?.Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
+            return true;
+        if (student.FatherName?.Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
+            return true;
+        if (student.Email?.Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
+            return true;
+        if (student.Address?.Contains(searchString, StringComparison.OrdinalIgnoreCase) == true)
+            return true;
+        if ($"{student.Id} {student.Gender}".Contains(searchString, StringComparison.OrdinalIgnoreCase))
+            return true;
+        return false;
+    }
+
+    private void EditStudent(int id)
+    {
+        var student = Students.FirstOrDefault(s => s.Id == id);
+        if (student != null)
+        {
+            var queryParams = $"?id={student.Id}&name={Uri.EscapeDataString(student.Name ?? "")}&email={Uri.EscapeDataString(student.Email ?? "")}";
+            Navigation.NavigateTo($"/Edit{queryParams}");
+        }
+        else
+        {
+            Navigation.NavigateTo($"/Edit/{id}");
+        }
+    }
+
+    private async Task ConfirmDelete(int id)
+    {
+        studentToDeleteId = id;
+        selectedStudent = Students.FirstOrDefault(s => s.Id == id);
+        deleteConfirmationTcs = new TaskCompletionSource<bool>();
+        showOverlay = true;
+        StateHasChanged();
+
+        bool confirmed = await deleteConfirmationTcs.Task;
+        if (confirmed)
+        {
+            await DeleteStudentAsync(id);
+        }
+    }
+
+    private void ConfirmOverlayResponse(bool confirmed)
+    {
+        showOverlay = false;
+        deleteConfirmationTcs?.SetResult(confirmed);
+        StateHasChanged();
+    }
+
+    private async Task DeleteStudentAsync(int id)
+    {
+        try
+        {
+            await StudentService.DeleteStudentAsync(id);
+            await LoadStudentsAsync();
+        }
+        catch (Exception)
+        {
+            errorMessage = "Failed to delete student record. Please try again.";
+            showOverlay = false;
+        }
+        StateHasChanged();
+    }
+
+    private MarkupString HighlightText(string? text, string searchTerm)
+    {
+        if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(searchTerm))
+        {
+            return new MarkupString(System.Net.WebUtility.HtmlEncode(text ?? string.Empty));
+        }
+
+        var encodedText = System.Net.WebUtility.HtmlEncode(text);
+        var encodedSearchTerm = System.Net.WebUtility.HtmlEncode(searchTerm);
+
+        if (!text.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+        {
+            return new MarkupString(encodedText);
+        }
+
+        var result = encodedText.Replace(encodedSearchTerm,
+            $"<span class=\"highlight-match\">{encodedSearchTerm}</span>",
+            StringComparison.OrdinalIgnoreCase);
+
+        return new MarkupString(result);
+    }
+}

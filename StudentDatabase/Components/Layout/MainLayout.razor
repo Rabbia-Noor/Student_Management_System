@@ -1,0 +1,32 @@
+﻿@using MudBlazor
+@using StudentDatabase.Services
+@using StudentDatabase.Themes
+@inject ThemeService ThemeService
+@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="@ThemeService.CurrentTheme"
+                  IsDarkMode="@ThemeService.IsDarkMode" />
+
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudPopoverProvider />
+<MudLayout>
+
+    <Drawer />
+
+    <MudMainContent Class="pt-16 px-4">
+        @Body
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ThemeService.ThemeHasChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ThemeService.ThemeHasChanged -= StateHasChanged;
+    }
+}

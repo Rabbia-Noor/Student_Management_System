@@ -1,0 +1,380 @@
+﻿@page "/Edit"
+@using MudBlazor
+@using System.Net.Http.Json
+@using System.Web
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IDialogService DialogService
+@inject StudentService StudentService
+@using StudentDatabase.DTOs
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-6">
+    <MudPaper Elevation="8" Class="edit-form-container">
+        <div class="edit-form-header">
+            <MudIcon Icon="@Icons.Material.Filled.Edit" Size="Size.Large" Class="edit-form-header-icon" />
+            <MudText Typo="Typo.h4" Class="edit-form-header-text">Edit Student</MudText>
+        </div>
+
+        <MudPaper Class="edit-form-search" Elevation="2">
+            <div class="search-section-header">
+                <MudIcon Icon="@Icons.Material.Filled.Search" Class="search-section-icon" />
+                <MudText Typo="Typo.h6" Class="search-section-title">Find Student</MudText>
+            </div>
+
+            <MudForm @ref="form">
+                <MudGrid Spacing="3">
+                    <!-- ID Search Field -->
+                    <MudItem xs="12" sm="6">
+                        <div class="search-field-container">
+                            
+                            <MudTextField @bind-Value="studentIdInput"
+                                          Label="Enter Student ID"
+                                          InputType="InputType.Number"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="search-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Badge"
+                                          AdornmentColor="Color.Primary"
+                                          OnKeyDown="@(async (e) => await HandleKeyPress(e, "id"))" />
+                        </div>
+                    </MudItem>
+
+                    <!-- Email Search Field -->
+                    <MudItem xs="12" sm="6">
+                        <div class="search-field-container">
+                           
+                            <MudTextField @bind-Value="studentEmailInput"
+                                          Label="Enter Email Address"
+                                          InputType="InputType.Email"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Secondary"
+                                          Class="search-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Email"
+                                          AdornmentColor="Color.Secondary"
+                                          OnKeyDown="@(async (e) => await HandleKeyPress(e, "email"))" />
+                        </div>
+                    </MudItem>
+
+                    <!-- Search Buttons -->
+                    <MudItem xs="12" Class="search-buttons-container">
+                        <div class="search-buttons-wrapper">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Primary"
+                                       OnClick="() => SearchStudent() "
+                                       Class="common-primary-button"
+                                       StartIcon="@Icons.Material.Filled.Search"
+                                       Disabled="@(string.IsNullOrWhiteSpace(studentIdInput) && string.IsNullOrWhiteSpace(studentEmailInput))">
+                                       Load Student
+                            </MudButton>                           
+                        </div>
+
+                    </MudItem>
+                </MudGrid>
+            </MudForm>
+        </MudPaper>
+
+        @if (Student != null)
+        {
+            <MudPaper Class="edit-form-section" Elevation="3">
+                <div class="edit-form-section-header">
+                    <MudIcon Icon="@Icons.Material.Filled.Person" Class="edit-form-section-icon" />
+                    <MudText Typo="Typo.h6" Class="edit-form-section-title">Student Information</MudText>
+                </div>
+
+                <MudForm @ref="editForm" @bind-IsValid="@isValid">
+                    <MudGrid Spacing="3">
+                        <MudItem xs="12" sm="6">
+                            <MudTextField @bind-Value="Student.Name"
+                                          Label="Full Name"
+                                          Required="true"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="common-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Person" />
+                        </MudItem>
+                        <MudItem xs="12" sm="6">
+                            <MudTextField @bind-Value="Student.FatherName"
+                                          Label="Father's Name"
+                                          Required="true"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="common-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.FamilyRestroom" />
+                        </MudItem>
+
+                        <MudItem xs="12" sm="6">
+                            <MudTextField @bind-Value="Student.Gender"
+                                          Label="Gender"
+                                          Required="true"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="common-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Wc" />
+                        </MudItem>
+                        <MudItem xs="12" sm="6">
+                            <MudTextField @bind-Value="Student.Email"
+                                          Label="Email Address"
+                                          Required="true"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="common-input-field"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Email" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField @bind-Value="Student.Address"
+                                          Label="Complete Address"
+                                          Required="true"
+                                          Variant="Variant.Outlined"
+                                          Color="Color.Primary"
+                                          Class="common-input-field"
+                                          Lines="2"
+                                          Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Home" />
+                        </MudItem>
+                    </MudGrid>
+
+                    <MudStack Direction="Row" Spacing="3" Class="edit-form-action-buttons">
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   Disabled="@(!isValid)"
+                                   OnClick="Save"
+                                   Class="common-primary-button"
+                                   StartIcon="@Icons.Material.Filled.Save">
+                            Save Changes
+                        </MudButton>
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Secondary"
+                                   OnClick="Cancel"
+                                   Class="common-secondary-button"
+                                   StartIcon="@Icons.Material.Filled.Cancel">
+                            Cancel
+                        </MudButton>
+                    </MudStack>
+                </MudForm>
+            </MudPaper>
+        }
+        else if (errorMessage != null)
+        {
+            <MudAlert Severity="Severity.Error" Class="edit-form-error-alert" Variant="Variant.Filled">
+                <MudText>@errorMessage</MudText>
+            </MudAlert>
+        }
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private string studentIdInput = "";
+    private string studentEmailInput = "";
+    private StudentDto? Student = new();
+    private MudForm? form;
+    private MudForm? editForm;
+    private bool isValid;
+    private string? errorMessage;
+    private bool isSearching = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadQueryParameters();
+    }
+
+    private async Task LoadQueryParameters()
+    {
+        var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
+        var queryParams = System.Web.HttpUtility.ParseQueryString(uri.Query);
+        
+        var id = queryParams["id"];
+        var email = queryParams["email"];
+        
+        if (!string.IsNullOrEmpty(id))
+        {
+            studentIdInput = id;
+            await LoadStudentById();
+        }
+        else if (!string.IsNullOrEmpty(email))
+        {
+            studentEmailInput = System.Web.HttpUtility.UrlDecode(email);
+            await LoadStudentByEmail();
+        }
+    }
+
+    private async Task HandleKeyPress(KeyboardEventArgs e, string searchType)
+    {
+        if (e.Key == "Enter")
+        {
+            if (searchType == "id" && !string.IsNullOrWhiteSpace(studentIdInput))
+            {
+                await LoadStudentById();
+            }
+            else if (searchType == "email" && !string.IsNullOrWhiteSpace(studentEmailInput))
+            {
+                await LoadStudentByEmail();
+            }
+        }
+    }
+
+    private async Task LoadStudentById()
+    {
+        if (int.TryParse(studentIdInput, out int id))
+        {
+            isSearching = true;
+            errorMessage = null;
+            
+            try
+            {
+                Student = await StudentService.GetStudentByIdAsync(id);
+                if (Student == null)
+                {
+                    errorMessage = "No student found with the provided ID.";
+                }
+                else
+                {
+                    // Clear email field when found by ID
+                    studentEmailInput = "";
+                }
+            }
+            catch (HttpRequestException)
+            {
+                Student = null;
+                errorMessage = "Student not found with the provided ID.";
+            }
+            catch (Exception)
+            {
+                Student = null;
+                errorMessage = "An error occurred while searching for the student.";
+            }
+            finally
+            {
+                isSearching = false;
+            }
+        }
+        else
+        {
+            errorMessage = "Please enter a valid Student ID.";
+        }
+    }
+
+   private async Task LoadStudentByEmail()
+{
+    if (string.IsNullOrWhiteSpace(studentEmailInput))
+    {
+        errorMessage = "Please enter an email address";
+        return;
+    }
+
+    // Validate email format
+    try
+    {
+        var mailAddress = new System.Net.Mail.MailAddress(studentEmailInput);
+        if (mailAddress.Address != studentEmailInput.Trim())
+        {
+            errorMessage = "Please enter a valid email address";
+            return;
+        }
+    }
+    catch
+    {
+        errorMessage = "Please enter a valid email address";
+        return;
+    }
+
+    isSearching = true;
+    errorMessage = null;
+    StateHasChanged(); // Update UI to show loading state
+
+    try
+    {
+        // Trim and normalize the email
+        var normalizedEmail = studentEmailInput.Trim().ToLower();
+        Student = await StudentService.GetStudentByEmailAsync(normalizedEmail);
+        
+        if (Student == null)
+        {
+            errorMessage = $"No student found with email: {studentEmailInput}";
+        }
+        else
+        {
+            studentIdInput = ""; // Clear ID field when found by email
+            errorMessage = null;
+        }
+    }
+    catch (HttpRequestException ex)
+    {
+        Student = null;
+        errorMessage = ex.StatusCode == System.Net.HttpStatusCode.NotFound 
+            ? "Student not found with the provided email address"
+            : "An error occurred while searching";
+    }
+    catch (Exception ex)
+    {
+        Student = null;
+        errorMessage = "An unexpected error occurred";
+        Console.WriteLine($"Error searching by email: {ex.Message}");
+    }
+    finally
+    {
+        isSearching = false;
+    }
+}
+
+    private async Task Save()
+    {
+        if (Student != null)
+        {
+            try
+            {
+                var updateDto = new StudentUpdateDto
+                {
+                    Id = Student.Id,
+                    Name = Student.Name,
+                    FatherName = Student.FatherName,
+                    Gender = Student.Gender,
+                    Email = Student.Email,
+                    Address = Student.Address
+                };
+
+                var response = await StudentService.UpdateStudentAsync(Student.Id, updateDto);
+                if (response.IsSuccessStatusCode)
+                {
+                    Navigation.NavigateTo("/Read");
+                }
+                else
+                {
+                    errorMessage = "Failed to update student.";
+                }
+            }
+            catch (HttpRequestException)
+            {
+                errorMessage = "Failed to update student.";
+            }
+        }
+    }
+    private async Task SearchStudent()
+{
+    errorMessage = null;
+
+    if (!string.IsNullOrWhiteSpace(studentIdInput))
+    {
+        await LoadStudentById();
+    }
+    else if (!string.IsNullOrWhiteSpace(studentEmailInput))
+    {
+        await LoadStudentByEmail();
+    }
+    else
+    {
+        errorMessage = "Please enter either a Student ID or Email.";
+    }
+}
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/Read");
+    }
+}

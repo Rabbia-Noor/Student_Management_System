@@ -1,0 +1,178 @@
+﻿@page "/add-teacher"
+@using StudentDatabase.Themes
+@inject NavigationManager Navigation
+@* @inject TeacherService TeacherService *@
+@rendermode InteractiveServer
+@layout LoginLayout
+@using StudentDatabase.DTOs
+<MudThemeProvider Theme="CustomTheme.MyTheme" />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="teacher-register-container">
+    <div class="teacher-register-card">
+        <!-- Left Decorative Panel (unchanged) -->
+        <div class="teacher-register-decor">
+            <div class="teacher-register-pattern"></div>
+            <div class="teacher-register-content">
+                <MudIcon Icon="@Icons.Material.Filled.School" Class="teacher-register-decor-icon" />
+                <MudText Typo="Typo.h5" Class="teacher-register-decor-title">Education Portal</MudText>
+                <MudText Typo="Typo.body2" Class="teacher-register-decor-text">
+                    Join our community of educators shaping the future
+                </MudText>
+            </div>
+            <div class="teacher-register-circles">
+                <div class="teacher-register-circle teacher-register-circle-1"></div>
+                <div class="teacher-register-circle teacher-register-circle-2"></div>
+                <div class="teacher-register-circle teacher-register-circle-3"></div>
+            </div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="teacher-register-form-container">
+            <div class="teacher-register-header">
+                <MudText Typo="Typo.h4" Class="teacher-register-title">
+                    <span class="teacher-register-title-highlight">Create</span> Account
+                </MudText>
+                <MudText Typo="Typo.body2" Class="teacher-register-subtitle">
+                    Register as a new teacher
+                </MudText>
+            </div>
+
+            <MudForm @ref="form" Class="teacher-register-form">
+                <!-- Email Field -->
+                <div class="common-input-field">
+                    <MudTextField @bind-Value="teacherRegisterDTO.Email"
+                                  Label="Email"
+                                  Variant="Variant.Outlined"
+                                  Required="true"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email"
+                                  For="@(() => teacherRegisterDTO.Email)"
+                                  Immediate="true"
+                                  Validation="@(new Func<string?, string?>(ValidateEmail))" />
+                </div>
+
+                <!-- Password Field -->
+                <div class="common-input-field">
+                    <MudTextField @bind-Value="teacherRegisterDTO.Password"
+                                  Label="Create Password"
+                                  Variant="Variant.Outlined"
+                                  InputType="InputType.Password"
+                                  Required="true"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Lock"
+                                  For="@(() => teacherRegisterDTO.Password)" />
+                </div>
+
+                <!-- Submit Button -->
+                <MudButton Variant="Variant.Filled"
+                           FullWidth="true"
+                           Color="Color.Primary"
+                           Class="common-primary-button"
+                           OnClick="HandleSubmit"
+                           Disabled="@isLoading"
+                           Style="margin-top:10px;"
+                           EndIcon="@Icons.Material.Filled.East">
+                    @if (isLoading)
+                    {
+                        <span>Creating Account...</span>
+                    }
+                    else
+                    {
+                        <span>Register Now</span>
+                    }
+                </MudButton>
+
+                <!-- Divider -->
+                <div class="teacher-register-divider">
+                    <span class="teacher-register-divider-text">or</span>
+                </div>
+
+                <!-- Existing Account Link -->
+                <div class="teacher-register-footer">
+                    <MudText Typo="Typo.body2" Class="teacher-register-footer-text">
+                        Already registered?
+                        <span class="teacher-register-login-link" @onclick="NavigateToLogin">Sign in here</span>
+                    </MudText>
+                </div>
+            </MudForm>
+
+            <!-- Error Message -->
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Class="error-message" Style="margin-top:10px;">
+                    @errorMessage
+                </MudAlert>
+            }
+        </div>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <MudOverlay Class="teacher-register-overlay">
+        <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+    </MudOverlay>
+}
+
+@code {
+    private TeacherRegisterDTO teacherRegisterDTO = new();
+    private bool isLoading = false;
+    private string errorMessage = string.Empty;
+    private MudForm? form;
+
+    [Inject] private TeacherService TeacherService { get; set; } = default!;
+
+    private void NavigateToLogin()
+    {
+        Navigation.NavigateTo("/");
+    }
+
+    private string? ValidateEmail(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "Email is required.";
+
+        var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+        if (!System.Text.RegularExpressions.Regex.IsMatch(value, emailPattern))
+            return "Enter a valid email address.";
+
+        return null;
+    }
+
+    private async Task HandleSubmit()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+        await form!.Validate();
+
+        if (form.IsValid)
+        {
+            try
+            {
+                var response = await TeacherService.RegisterTeacherAsync(teacherRegisterDTO);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    Navigation.NavigateTo("/Read");
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                {
+                    errorMessage = "Email already registered.";
+                }
+                else
+                {
+                    errorMessage = "An error occurred during registration. Please try again.";
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = "An error occurred during registration. Please try again.";
+                Console.Error.WriteLine($"Registration error: {ex.Message}");
+            }
+        }
+
+        isLoading = false;
+    }
+}

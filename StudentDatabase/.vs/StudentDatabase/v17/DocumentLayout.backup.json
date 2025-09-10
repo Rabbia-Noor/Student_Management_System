@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\.net\\.vs\\StudentDatabase\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\components\\pages\\read.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:components\\pages\\read.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\components\\pages\\delete.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:components\\pages\\delete.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\dtos\\studentupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:dtos\\studentupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|f:\\.net\\.vs\\studentdatabase\\components\\pages\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C84E769E-3830-483C-95DA-C1CB306DCFC0}|StudentDatabase.csproj|solutionrelative:components\\pages\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Home.razor",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Home.razor",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAJMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-25T10:17:11.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Delete.razor",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Delete.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Delete.razor",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Delete.razor",
+              "RelativeToolTip": "Components\\Pages\\Delete.razor",
+              "ViewState": "AgIAALIAAAAAAAAAAAAAAMEAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-25T07:15:14.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "app.css",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\wwwroot\\app.css",
+              "RelativeDocumentMoniker": "wwwroot\\app.css",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\wwwroot\\app.css",
+              "RelativeToolTip": "wwwroot\\app.css",
+              "ViewState": "AgIAAK4AAAAAAAAAAIAwwLwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-25T08:09:58.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StudentService.cs",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\Services\\StudentService.cs",
+              "RelativeDocumentMoniker": "Services\\StudentService.cs",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\Services\\StudentService.cs",
+              "RelativeToolTip": "Services\\StudentService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAYwBkAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-24T09:42:41.599Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Read.razor",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Read.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Read.razor",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Read.razor",
+              "RelativeToolTip": "Components\\Pages\\Read.razor",
+              "ViewState": "AgIAAAABAAAAAAAAAAAIwAsBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-25T06:56:21.575Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StudentUpdateDto.cs",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\DTOs\\StudentUpdateDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\StudentUpdateDto.cs",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\DTOs\\StudentUpdateDto.cs",
+              "RelativeToolTip": "DTOs\\StudentUpdateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-24T07:07:49.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Edit.razor",
+              "DocumentMoniker": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Edit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Edit.razor",
+              "ToolTip": "F:\\.net\\.vs\\StudentDatabase\\Components\\Pages\\Edit.razor",
+              "RelativeToolTip": "Components\\Pages\\Edit.razor",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAIwHsBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-24T06:39:29.616Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

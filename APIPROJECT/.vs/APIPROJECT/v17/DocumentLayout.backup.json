@@ -1,0 +1,149 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\controllers\\studentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:controllers\\studentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\dtos\\studentcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:dtos\\studentcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\apiproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:apiproject.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\dtos\\studentupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:dtos\\studentupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\dtos\\studentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:dtos\\studentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|c:\\users\\admin\\source\\repos\\apiproject\\models\\teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E94857A5-D551-4A48-AC56-D6C03AB29349}|APIPROJECT.csproj|solutionrelative:models\\teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StudentsController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Controllers\\StudentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StudentsController.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Controllers\\StudentsController.cs",
+              "RelativeToolTip": "Controllers\\StudentsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-24T05:25:28.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "APIPROJECT.csproj",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\APIPROJECT.csproj",
+              "RelativeDocumentMoniker": "APIPROJECT.csproj",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\APIPROJECT.csproj",
+              "RelativeToolTip": "APIPROJECT.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-07-23T09:41:54.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ApplicationDbcontext.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Data\\ApplicationDbcontext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbcontext.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Data\\ApplicationDbcontext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbcontext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:42:21.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "StudentUpdateDto.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentUpdateDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\StudentUpdateDto.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentUpdateDto.cs",
+              "RelativeToolTip": "DTOs\\StudentUpdateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:49:13.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "StudentDto.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\StudentDto.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentDto.cs",
+              "RelativeToolTip": "DTOs\\StudentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:49:01.385Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StudentCreateDto.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentCreateDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\StudentCreateDto.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\DTOs\\StudentCreateDto.cs",
+              "RelativeToolTip": "DTOs\\StudentCreateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:48:47.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Student.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Models\\Student.cs",
+              "RelativeDocumentMoniker": "Models\\Student.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Models\\Student.cs",
+              "RelativeToolTip": "Models\\Student.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:39:50.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Teacher.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Models\\Teacher.cs",
+              "RelativeDocumentMoniker": "Models\\Teacher.cs",
+              "ToolTip": "C:\\Users\\Admin\\source\\repos\\APIPROJECT\\Models\\Teacher.cs",
+              "RelativeToolTip": "Models\\Teacher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-23T09:40:28.481Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

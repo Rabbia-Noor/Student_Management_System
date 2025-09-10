@@ -1,0 +1,106 @@
+﻿@using MudBlazor
+@inherits LayoutComponentBase
+@using StudentDatabase.Components.Pages
+@using SMS.CORE.DTOs
+@using StudentDatabase.Services
+@using StudentDatabase.Themes
+@inject HttpClient Http
+@inject ThemeService ThemeService
+@rendermode InteractiveServer
+@inject IDialogService DialogService
+@inject NavigationManager Navigation
+
+<MudLayout>
+
+    <!-- AppBar -->
+     <MudAppBar Class="gradient-appbar" Elevation="2" >
+        <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                       Color="Color.Inherit"
+                       Edge="Edge.Start"
+                       OnClick="@ToggleDrawer" />
+        
+        <MudText Typo="Typo.h6" Class="ml-2">Student Management System</MudText>
+        <MudSpacer/>
+        @* <MudIconButton Icon="@(ThemeService.IsDarkMode? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       OnClick="@ThemeService.ToggleTheme"
+                       Color="Color.Inherit" /> *@
+        
+    </MudAppBar> 
+   
+    <!-- Drawer -->
+    <MudDrawer @bind-Open="@_open"
+               Elevation="2"
+                DrawerClipMode="DrawerClipMode.Always" 
+               Variant="DrawerVariant.Persistent"
+               Anchor="Anchor.Start"
+               Class="custom-drawer">
+
+        <MudDrawerHeader Class="drawer-header">
+            <MudAvatar Size="Size.Large" Color="Color.Info" Class="mx-auto my-2">
+                <MudIcon Icon="@Icons.Material.Filled.School" Size="Size.Large" />
+            </MudAvatar>
+            <MudText Typo="Typo.h6" Class="text-center drawer-title">
+                Manage Students
+            </MudText>
+        </MudDrawerHeader>
+
+        <MudNavMenu Dense="true" Class="drawer-navmenu">
+            <MudNavLink Href="/Home" Icon="@Icons.Material.Filled.PersonAdd" Match="NavLinkMatch.All" IconColor="Color.Info">
+                <span @onclick="() => CloseDrawer()">Add Student</span>
+            </MudNavLink>
+            <MudNavLink Href="/Edit" Icon="@Icons.Material.Filled.Edit" IconColor="Color.Info">
+                <span @onclick="() => CloseDrawer()">Edit Student</span>
+            </MudNavLink>
+            <MudNavLink Href="/Read" Icon="@Icons.Material.Filled.List" IconColor="Color.Info">
+                <span @onclick="() => CloseDrawer()">View Students</span>
+            </MudNavLink>
+            <MudNavLink Href="/Delete" Icon="@Icons.Material.Filled.Delete" IconColor="Color.Error">
+                <span @onclick="() => CloseDrawer()">Delete Student</span>
+            </MudNavLink>
+        </MudNavMenu>
+
+        <div class="drawer-footer">
+            <MudText Typo="Typo.caption" Class="text-center footer-text">Admin Panel</MudText>
+        </div>
+    </MudDrawer>
+}
+    <!-- Main Content -->
+    <MudMainContent @onclick="HandleMainClick" >
+        @Body
+    </MudMainContent>
+
+ </MudLayout> 
+
+
+@code {
+    private bool _open = true;
+    private bool _isDarkMode = false;
+    private bool _themeopen;
+
+
+    private void ToggleTheme() => ThemeService.ToggleTheme();
+
+    private void ToggleDrawer()
+    {
+        _open = !_open;
+    }
+
+    private void CloseDrawer()
+    {
+        _open = !_open;
+    }
+
+    private void HandleMainClick()
+    {
+        if (_open)
+            _open = false;
+    }
+
+    // private void ToggleDarkMode()
+    // {
+    //     _isDarkMode = !_isDarkMode;
+    
+    // }
+    
+
+}
