@@ -54,8 +54,7 @@ It provides a **secure, interactive, and responsive** platform for managing stud
 Open the StudentDatabase folder in Visual Studio
 - Update the API base URL in appsettings.json or Program.cs
 - Run the Blazor frontend:
-- Open in browser:
-- https://localhost:5002
+- Open in browser
   
 ##  Usage
 - Register or log in with JWT authentication
