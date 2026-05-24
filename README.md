@@ -1,4 +1,4 @@
-# 📄 Student Management System
+#  Student Management System
 
 A **full-stack Student Management System** built with **Blazor Server (frontend)** and **ASP.NET Core Web API (backend)**.  
 The system uses **Entity Framework Core**, **JWT authentication**, and **Swagger API documentation**.  
@@ -6,23 +6,23 @@ It provides a **secure, interactive, and responsive** platform for managing stud
 
 ---
 
-# 🎯 Features
-- 🔐 **Authentication** – User login & signup using **JWT**  
-- 👩‍🎓 **Student Management** – Add, view, update, and delete students  
-- 📊 **Data Visualization** – Student distribution charts based on **gender**  
-- 🌐 **REST API** – Backend services built with **ASP.NET Core Web API + DTO classes**  
-- 📑 **Swagger Integration** – Interactive API documentation for testing endpoints  
-- ⚡ **Blazor Server Frontend** – Clean UI powered by **MudBlazor** components  
+#  Features
+-  **Authentication** – User login & signup using **JWT**  
+-  **Student Management** – Add, view, update, and delete students  
+-  **Data Visualization** – Student distribution charts based on **gender**  
+-  **REST API** – Backend services built with **ASP.NET Core Web API + DTO classes**  
+-  **Swagger Integration** – Interactive API documentation for testing endpoints  
+-  **Blazor Server Frontend** – Clean UI powered by **MudBlazor** components  
 
 ---
 
 # 🛠 Tech Stack
 
-## Frontend (📂 StudentDatabase)
+## Frontend ( StudentDatabase)
 - **Blazor Server**  
 - **MudBlazor** (UI components)  
 
-## Backend (📂 APIPROJECT)
+## Backend ( APIPROJECT)
 - **ASP.NET Core Web API**  
 - **Entity Framework Core (SQL Server)**  
 - **JWT Authentication**  
@@ -34,7 +34,7 @@ It provides a **secure, interactive, and responsive** platform for managing stud
 
 ---
 
-# 🚀 Installation & Setup
+#  Installation & Setup
 
 ## 1️⃣ Clone the Repository
 
@@ -58,32 +58,32 @@ Open the StudentDatabase folder in Visual Studio
 - Open in browser:
 - https://localhost:5002
   
-## 📌 Usage
+##  Usage
 - Register or log in with JWT authentication
 - Manage students: Add → View → Update → Delete
 - View charts of students distribution by gender
 - Use Swagger to test API endpoints
 
-## 📷 Screenshots
-### 🔑 Login  
+##  Screenshots
+###  Login  
 <img src="images/login.jpg" alt="Login" width="500"/>
 
-### 📝 Signup  
+###  Signup  
 <img src="images/signup.jpg" alt="Signup" width="500"/>
 
-### ➕ Add Student  
+###  Add Student  
 <img src="images/add_student.jpg" alt="Add Student" width="500"/>
 
-### ❌ Delete Student  
+###  Delete Student  
 <img src="images/delete.jpg" alt="Delete Student" width="500"/>
 
-### 👀 View Students  
+###  View Students  
 <img src="images/view.jpg" alt="View Students" width="500"/>
 
-### 📊 Gender Distribution  
+###  Gender Distribution  
 <img src="images/distribution.jpg" alt="Distribution" width="500"/>
 
-## 📡 API Endpoints
+##  API Endpoints
 Method	Endpoint	Description
 - GET	/api/students	Get all students
 - GET	/api/students/{id}	Get student by ID
@@ -93,11 +93,11 @@ Method	Endpoint	Description
 - POST	/api/auth/login	User login (JWT)
 - POST	/api/auth/register	User registration
 
-## 🔮 Future Enhancements
-- 👥 Role-based access (Admin, Teacher, Student)
-- 📈 Advanced analytics dashboard (grades, attendance, performance)
-- 📤 Export data (PDF, Excel)
-- ☁️ Deploy to Azure with CI/CD pipelines
+## Future Enhancements
+-  Role-based access (Admin, Teacher, Student)
+-  Advanced analytics dashboard (grades, attendance, performance)
+-  Export data (PDF, Excel)
+-  Deploy to Azure with CI/CD pipelines
 
-### 👩‍💻 Author
-Rabbia Noor
+###  Author
+[Rabbia Noor](https://github.com/Rabbia-Noor)
