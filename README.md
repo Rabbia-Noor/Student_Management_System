@@ -95,7 +95,6 @@ Method	Endpoint	Description
 ## Future Enhancements
 -  Role-based access (Admin, Teacher, Student)
 -  Advanced analytics dashboard (grades, attendance, performance)
--  Export data (PDF, Excel)
 -  Deploy to Azure with CI/CD pipelines
 
 ###  Author
