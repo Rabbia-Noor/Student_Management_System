@@ -16,7 +16,7 @@ It provides a **secure, interactive, and responsive** platform for managing stud
 
 ---
 
-# 🛠 Tech Stack
+#  Tech Stack
 
 ## Frontend ( StudentDatabase)
 - **Blazor Server**  
@@ -48,8 +48,7 @@ It provides a **secure, interactive, and responsive** platform for managing stud
 - dotnet ef database update
 - Start the backend API:
 
-- Open Swagger UI at:
-- https://localhost:5001/swagger
+- Open Swagger UI at
   
 ## 3️⃣ Frontend Setup (StudentDatabase)
 Open the StudentDatabase folder in Visual Studio
